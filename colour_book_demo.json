@@ -1,0 +1,28 @@
+{
+  "note": "题目白灯/窄灯示例：P=(8,2)，Q=(2,8)，一份料。黑白标把灰值读成整数强度。",
+  "version": "seal-demo-v1",
+  "bands": 2,
+  "total_parts": 1,
+  "plate_size": [1248, 992],
+  "materials": {
+    "P": [8, 2],
+    "Q": [2, 8]
+  },
+  "lamps": {
+    "LW": [1, 1],
+    "LN": [1, 0],
+    "LEX": [0, 1]
+  },
+  "calibration": {
+    "LW": {"bands": 2, "black_grey": 20, "white_grey": 235,
+           "black_intensity": 0, "white_intensity": 20},
+    "LN": {"bands": 2, "black_grey": 20, "white_grey": 235,
+           "black_intensity": 0, "white_intensity": 20},
+    "LEX": {"bands": 2, "black_grey": 20, "white_grey": 235,
+            "black_intensity": 0, "white_intensity": 20}
+  },
+  "windows": [
+    {"name": "cell_A1", "rect": [500, 480, 560, 520],
+     "orientation": "normal", "lamps": ["LW", "LN", "LEX"]}
+  ]
+}

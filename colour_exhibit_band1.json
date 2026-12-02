@@ -1,0 +1,8 @@
+{
+  "note": "同一双灯原片，展手续单改为仅计第一波段，容许值照旧。",
+  "batch": "S1",
+  "required_trials": ["LW", "LN"],
+  "query_band": 0,
+  "light": [1, 0],
+  "allowed": [[0, 3], [0, 3]]
+}

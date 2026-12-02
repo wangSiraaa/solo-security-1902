@@ -1,0 +1,8 @@
+{
+  "note": "白灯合计两波段读 10（只拍白灯，故意不做双灯）。",
+  "sample_id": "S1",
+  "photos": [
+    {"id": "p_lw", "sample_id": "S1", "lamp": "LW", "calibration": "LW",
+     "window": {"name": "cell_A1"}, "interval": [10, 10]}
+  ]
+}

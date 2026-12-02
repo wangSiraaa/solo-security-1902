@@ -7,6 +7,7 @@ A self-contained, dependency-free toolkit for a fictional teaching-plate studio
 |---|---|---|
 | **发行制样** (issuance / sample production) | publisher issues signed editions and prints plates | `issued.py` |
 | **证据复核** (evidence review) | commissioned inspector attributes loose pieces / reprints | `verify.py` |
+| **离线验色复验** (offline colour re-check) | prove mixed-clay colour tolerance from trial shots | `colourcheck.py` |
 
 An additional helper, `framer.py`, plays the **装帧师** (framer) who cuts pieces
 with an ordinary image tool and assembles a *swap sheet* (换页清单).
@@ -30,11 +31,17 @@ python3 verify.py --issuance out/issuance \
                   --sheet out/swap/swap_sheet.json \
                   --out out/review --reprint
 
+# 4) 离线验色复验: trial lamps -> compatible recipes -> exhibit verdict
+python3 colourcheck.py --book colour_book_demo.json \
+                       --trials colour_trials_dual.json \
+                       --exhibit colour_exhibit_band2.json --out out/colour
+
 # full end-to-end demo (issuance → framer → review → adversarial → reissue)
 python3 run_scenario.py
 
-# self-checking test suite
+# self-checking test suites
 python3 test_platedoc.py
+python3 test_colour.py
 ```
 
 ## What the publisher publishes
@@ -120,6 +127,72 @@ The verifier's verdicts are:
 * `ambiguous_multiple_editions` — marks from two editions in one piece; request
   a clean sample.
 
+## Offline colour re-verification (`colourcheck.py`)
+
+The attribution verifier proves *which edition* a piece is; this entry point
+proves the *mixed clay* meets a colour tolerance, entirely offline from trial
+photographs. It is the "验色小窗 / 试灯 / 标定 / 展灯" step grafted onto the
+same signed-issue system.
+
+**Inputs.** A version *book* (`colour_book_demo.json`: bands, total parts,
+approved base materials, per-lamp black/white calibration, named windows, lamp
+coefficient vectors), a *trials* file (one or more per-lamp shots, each naming
+its sample id, calibration and window cell), and an *exhibit* order supplied
+**only after** the trial shots (exhibit light + per-band allowed intervals).
+
+**Reading a shot.** A photo with an `image` is aligned by decoding the edition
+marks (`recover_piece_alignment` recovers edition, direction and the affine),
+then the named window's *actual* piece position (`read_trial_from_piece`) is
+sampled, and the mean grey is pushed through that lamp's signed black/white
+calibration to an integer intensity. Version, sample id and calibration are
+cross-checked (mismatch → rejected, never silently coerced). Photos without an
+image may pass a pre-calibrated `interval`, still id/calibration checked.
+
+**Recipes.** A recipe is non-negative integer part counts over the approved
+materials summing to the total; its band vector is the count-weighted sum; a
+lamp reads the dot product with its coefficient vector. The compatible set is
+every recipe reproducing **all** measured lamp intervals.
+
+**Verdicts.** `APPROVED` (all compatible recipes meet the exhibit tolerance),
+`PROVEN_FAIL` (all exceed some band), `MIXED` (some pass, some fail — returns
+**two** concrete recipes and sends back for a re-trial), `CONFLICT` (trial
+complete yet no compatible recipe — the readings contradict the approved book,
+with per-lamp reachable-range diagnostics), `WAIT_PHOTO` (a needed second-lamp
+shot is missing — wait for that piece; substitution from another batch is
+rejected). Every non-waiting result carries `trial_solvable`, so "does the
+trial itself have a solution" stays visible even after the exhibit lamp
+changes.
+
+**Two internal routes.** `materialise()` scans the compatible set once and
+saves a reusable ledger ("内底单") for many cabinet lamps; `range_query()` /
+`verify()` branch-and-bound directly, so a large total-part count need not
+materialise the full table (200 parts × 3 materials ≈ 20k recipes resolves in
+~70 ms). Both routes agree and both return witnesses re-checked against the
+original trial lamps, with each reading traced to its source window cell + lamp
++ calibration.
+
+```bash
+# deliberate white-only trial (complete by design), then an exhibit lamp
+python3 colourcheck.py --book colour_book_demo.json \
+    --trials colour_trials_white.json \
+    --exhibit colour_exhibit_band2.json --out out/colour_white   # -> MIXED
+
+# dual trial pins one recipe, same exhibit lamp
+python3 colourcheck.py --book colour_book_demo.json \
+    --trials colour_trials_dual.json \
+    --exhibit colour_exhibit_band2.json --out out/colour_dual    # -> APPROVED
+
+# dual plate, exhibit re-issued to count only band 1
+python3 colourcheck.py --book colour_book_demo.json \
+    --trials colour_trials_dual.json \
+    --exhibit colour_exhibit_band1.json --out out/colour_band1   # -> PROVEN_FAIL
+
+# dual plan, only the white shot arrived
+python3 colourcheck.py --book colour_book_demo.json \
+    --trials colour_trials_white.json \
+    --exhibit colour_exhibit_dual_missing.json --out out/colour_wait  # WAIT_PHOTO
+```
+
 ## Reissue (只改保护范围)
 
 Change **only** the protected scope/values in a spec and re-issue. The layout
@@ -155,12 +228,16 @@ platedoc/
   layout.py      mark lattice registry + signed manifest
   issue.py       stamp marks, persist approved plates
   verifylib.py   analysis engine (attribution / localisation / anti-guess)
+  colour.py      offline colour re-verification (windows / lamps / recipes)
   transforms.py  crop / 90° rotate / nearest-neighbour scale / bit merge
   iohelp.py      JSON/dir helpers + protected-colour guard
 issued.py        ← 发行制样 entry point
 verify.py        ← 证据复核 entry point
+colourcheck.py   ← 离线验色复验 entry point
 framer.py          装帧师 helper (cuts pieces + swap sheet)
 run_scenario.py    full demonstrator
 test_platedoc.py   test suite (24 checks)
+test_colour.py     colour re-verification test suite
+colour_*.json      demo book / trials / exhibit orders
 spec_default.json / spec_reissue.json   publication specs
 ```

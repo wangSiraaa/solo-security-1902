@@ -1,0 +1,10 @@
+{
+  "note": "双灯试拍：白灯 10，窄灯只计第一波段读 8。",
+  "sample_id": "S1",
+  "photos": [
+    {"id": "p_lw", "sample_id": "S1", "lamp": "LW", "calibration": "LW",
+     "window": {"name": "cell_A1"}, "interval": [10, 10]},
+    {"id": "p_ln", "sample_id": "S1", "lamp": "LN", "calibration": "LN",
+     "window": {"name": "cell_A1"}, "interval": [8, 8]}
+  ]
+}

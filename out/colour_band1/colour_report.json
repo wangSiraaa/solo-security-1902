@@ -1,0 +1,259 @@
+{
+  "lamps": {
+    "LEX": [
+      0,
+      1
+    ],
+    "LN": [
+      1,
+      0
+    ],
+    "LW": [
+      1,
+      1
+    ]
+  },
+  "materials": {
+    "P": [
+      8,
+      2
+    ],
+    "Q": [
+      2,
+      8
+    ]
+  },
+  "measured": [
+    {
+      "calibration": "LW",
+      "integer_intensity": null,
+      "interval": [
+        10,
+        10
+      ],
+      "interval_satisfied": true,
+      "lamp": "LW",
+      "light_vector": [
+        1,
+        1
+      ],
+      "photo_id": "p_lw",
+      "sample_id": "S1",
+      "source": "cell_A1@LW/LW (pre-calibrated)",
+      "version": "seal-demo-v1",
+      "window": {
+        "cell_rect_original": [
+          500,
+          480,
+          560,
+          520
+        ],
+        "name": "cell_A1",
+        "orientation": "normal"
+      }
+    },
+    {
+      "calibration": "LN",
+      "integer_intensity": null,
+      "interval": [
+        8,
+        8
+      ],
+      "interval_satisfied": true,
+      "lamp": "LN",
+      "light_vector": [
+        1,
+        0
+      ],
+      "photo_id": "p_ln",
+      "sample_id": "S1",
+      "source": "cell_A1@LN/LN (pre-calibrated)",
+      "version": "seal-demo-v1",
+      "window": {
+        "cell_rect_original": [
+          500,
+          480,
+          560,
+          520
+        ],
+        "name": "cell_A1",
+        "orientation": "normal"
+      }
+    }
+  ],
+  "range_query": {
+    "band": 0,
+    "compatible_count": 1,
+    "max_witness": {
+      "band_band": 8,
+      "parts": {
+        "P": 1,
+        "Q": 0
+      },
+      "total_vector": [
+        8,
+        2
+      ]
+    },
+    "min_witness": {
+      "band_band": 8,
+      "parts": {
+        "P": 1,
+        "Q": 0
+      },
+      "total_vector": [
+        8,
+        2
+      ]
+    },
+    "range": [
+      8,
+      8
+    ]
+  },
+  "result": {
+    "compatible_count": 1,
+    "compatible_fail": 1,
+    "compatible_pass": 0,
+    "exhibit": {
+      "allowed": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "light": [
+        1,
+        0
+      ]
+    },
+    "measured": [
+      {
+        "hi": 10,
+        "intensities": [
+          null
+        ],
+        "lamp": "LW",
+        "lo": 10,
+        "photo_ids": [
+          "p_lw"
+        ],
+        "sample_id": "S1",
+        "sources": [
+          "cell_A1@LW/LW (pre-calibrated)"
+        ]
+      },
+      {
+        "hi": 8,
+        "intensities": [
+          null
+        ],
+        "lamp": "LN",
+        "lo": 8,
+        "photo_ids": [
+          "p_ln"
+        ],
+        "sample_id": "S1",
+        "sources": [
+          "cell_A1@LN/LN (pre-calibrated)"
+        ]
+      }
+    ],
+    "recipe_scan_limit_hit": false,
+    "sample_id": "S1",
+    "trial_plan": {
+      "dual_incomplete": false,
+      "measured": [
+        "LN",
+        "LW"
+      ],
+      "missing": [],
+      "planned": [
+        "LW",
+        "LN"
+      ],
+      "white_only_by_design": false
+    },
+    "trial_solvable": true,
+    "verdict": "PROVEN_FAIL",
+    "witness": {
+      "exhibit": {
+        "band_readings": [
+          8,
+          0
+        ],
+        "failures": [
+          {
+            "allowed": [
+              0,
+              3
+            ],
+            "band": 0,
+            "value": 8
+          }
+        ],
+        "pass": false,
+        "total": [
+          8,
+          2
+        ]
+      },
+      "parts": {
+        "P": 1,
+        "Q": 0
+      },
+      "recheck_trials": {
+        "ok": true,
+        "per_lamp": [
+          {
+            "interval": [
+              10,
+              10
+            ],
+            "lamp": "LW",
+            "ok": true,
+            "reading": 10,
+            "source": [
+              "cell_A1@LW/LW (pre-calibrated)"
+            ]
+          },
+          {
+            "interval": [
+              8,
+              8
+            ],
+            "lamp": "LN",
+            "ok": true,
+            "reading": 8,
+            "source": [
+              "cell_A1@LN/LN (pre-calibrated)"
+            ]
+          }
+        ]
+      },
+      "total_vector": [
+        8,
+        2
+      ]
+    }
+  },
+  "trace": [
+    {
+      "calibration": "LW",
+      "lamp": "LW",
+      "source": "cell_A1@LW/LW (pre-calibrated)",
+      "window": "cell_A1"
+    },
+    {
+      "calibration": "LN",
+      "lamp": "LN",
+      "source": "cell_A1@LN/LN (pre-calibrated)",
+      "window": "cell_A1"
+    }
+  ],
+  "version": "seal-demo-v1"
+}

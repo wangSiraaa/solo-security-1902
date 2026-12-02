@@ -1,0 +1,8 @@
+{
+  "note": "展方在试拍后另递的展灯：仅计第二波段，允许 0..3。",
+  "batch": "S1",
+  "required_trials": ["LW"],
+  "query_band": 1,
+  "light": [0, 1],
+  "allowed": [[0, 0], [0, 3]]
+}

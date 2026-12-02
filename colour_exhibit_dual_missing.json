@@ -1,0 +1,8 @@
+{
+  "note": "双灯计划但只交来白灯一张：缺片，等片，不得以别批顶替。",
+  "batch": "S1",
+  "required_trials": ["LW", "LN"],
+  "query_band": 1,
+  "light": [0, 1],
+  "allowed": [[0, 0], [0, 3]]
+}

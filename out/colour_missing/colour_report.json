@@ -1,0 +1,120 @@
+{
+  "lamps": {
+    "LEX": [
+      0,
+      1
+    ],
+    "LN": [
+      1,
+      0
+    ],
+    "LW": [
+      1,
+      1
+    ]
+  },
+  "materials": {
+    "P": [
+      8,
+      2
+    ],
+    "Q": [
+      2,
+      8
+    ]
+  },
+  "measured": [
+    {
+      "calibration": "LW",
+      "integer_intensity": null,
+      "interval": [
+        10,
+        10
+      ],
+      "interval_satisfied": true,
+      "lamp": "LW",
+      "light_vector": [
+        1,
+        1
+      ],
+      "photo_id": "p_lw",
+      "sample_id": "S1",
+      "source": "cell_A1@LW/LW (pre-calibrated)",
+      "version": "seal-demo-v1",
+      "window": {
+        "cell_rect_original": [
+          500,
+          480,
+          560,
+          520
+        ],
+        "name": "cell_A1",
+        "orientation": "normal"
+      }
+    }
+  ],
+  "range_query": {
+    "band": 1,
+    "compatible_count": 2,
+    "max_witness": {
+      "band_band": 8,
+      "parts": {
+        "P": 0,
+        "Q": 1
+      },
+      "total_vector": [
+        2,
+        8
+      ]
+    },
+    "min_witness": {
+      "band_band": 2,
+      "parts": {
+        "P": 1,
+        "Q": 0
+      },
+      "total_vector": [
+        8,
+        2
+      ]
+    },
+    "range": [
+      2,
+      8
+    ]
+  },
+  "result": {
+    "measured_lamps": [
+      "LW"
+    ],
+    "missing_trials": [
+      "LN"
+    ],
+    "note": "a needed trial shot is missing; wait for the piece and do not substitute another batch",
+    "sample_id": "S1",
+    "trial_plan": {
+      "dual_incomplete": true,
+      "measured": [
+        "LW"
+      ],
+      "missing": [
+        "LN"
+      ],
+      "planned": [
+        "LW",
+        "LN"
+      ],
+      "white_only_by_design": false
+    },
+    "verdict": "WAIT_PHOTO"
+  },
+  "trace": [
+    {
+      "calibration": "LW",
+      "lamp": "LW",
+      "source": "cell_A1@LW/LW (pre-calibrated)",
+      "window": "cell_A1"
+    }
+  ],
+  "version": "seal-demo-v1"
+}
